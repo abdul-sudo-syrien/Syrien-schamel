@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شامل سوريا | منصة الإعلانات والخدمات</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-soft: #f9fafb;
+      --ink: #18202c;
+      --muted: #5c6675;
+      --line: #e2e6ec;
+      --accent: #0b6efd;
+      --accent-dark: #0854c4;
+      --accent-soft: #eef5ff;
+      --warn-bg: #fff6e5;
+      --warn-line: #f3c669;
+      --warn-ink: #7c4a03;
+      --ok-bg: #eaf8f0;
+      --ok-ink: #166534;
+      --radius: 14px;
+      --shadow: 0 6px 22px rgba(24, 32, 44, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 18px;
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    .nav-btn.active, .nav-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 22px auto;
+      padding: 0 18px 48px;
+    }
+
+    .notice-bar {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: var(--warn-ink);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-head {
+      margin-bottom: 18px;
+    }
+
+    .hero-head h1 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+
+    .hero-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .portals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .portal-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      text-align: right;
+      padding: 0;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .portal-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .portal-visual {
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .pv-cars { background: linear-gradient(135deg, #0f172a, #2563eb); }
+    .pv-real { background: linear-gradient(135deg, #134e4a, #0d9488); }
+    .pv-serv { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
+    .pv-shop { background: linear-gradient(135deg, #7c2d12, #ea580c); }
+    .pv-store { background: linear-gradient(135deg, #1e3a8a, #0284c7); }
+
+    .portal-body {
+      padding: 15px;
+    }
+
+    .portal-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .portal-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .section-layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .section-layout { grid-template-columns: 1fr; }
+    }
+
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--surface-soft);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .quick-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+    }
+
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    .listings-col-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+    }
+
+    .meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-weight: 700;
+    }
+
+    .badge-warn {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 1px solid var(--warn-line);
+    }
+
+    .badge-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+    }
+
+    .badge-neutral {
+      background: var(--surface-soft);
+      color: var(--muted);
+      border: 1px solid var(--line);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 { margin: 0; font-size: 1.15rem; }
+
+    .close-btn {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-weight: 700;
+    }
+
+    .chat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .msg {
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      max-width: 85%;
+    }
+
+    .msg.me {
+      background: var(--accent);
+      color: #fff;
+      align-self: flex-start;
+    }
+
+    .msg.them {
+      background: #e9eef5;
+      color: var(--ink);
+      align-self: flex-end;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" onclick="goHome()">
+        <span class="brand-badge">شامل</span>
+        <span>منصة سوريا للإعلانات</span>
+      </button>
+
+      <nav class="nav-pills" id="topNav"></nav>
+
+      <div class="top-actions">
+        <button class="btn-secondary" onclick="openAuthModal()">
+          <span id="authStatusLabel">تسجيل الدخول (+18)</span>
+        </button>
+        <button class="btn-primary" onclick="handlePublishClick()">+ نشر إعلان</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="notice-bar">
+      <strong>إخلاء مسؤولية:</strong> منصة «شامل» وسيط تقني لعرض الإعلانات فقط ولا تفحص أو تضمن المنتجات أو الخدمات. للإعلانات المستعملة يُعتمد خيار <strong>«بيع خاص • لا ضمان»</strong>.
+    </div>
+
+    <section id="homeView">
+      <div class="hero-head">
+        <h1>اختر القسم المطلوب</h1>
+        <p>تصفح الأقسام الخمسة مع تقسيم إداري كامل للمحافظات السورية الـ 14 ومدنها ونواحيها وبلداتها.</p>
+      </div>
+      <div class="portals-grid" id="portalsGrid"></div>
+    </section>
+
+    <section id="sectionView" class="hidden">
+      <div class="listings-col-head">
+        <div>
+          <button class="btn-secondary" onclick="goHome()">← العودة للأقسام</button>
+          <span id="sectionHeading" style="font-weight:800;font-size:1.25rem;margin-right:10px;"></span>
+        </div>
+        <div class="meta" id="resultsCount"></div>
+      </div>
+
+      <div class="section-layout">
+        <aside class="filter-panel">
+          <h3>الفلاتر والموقع</h3>
+
+          <div class="field">
+            <label for="filterGov">المحافظة</label>
+            <select id="filterGov" onchange="onFilterGovChange()"></select>
+          </div>
+
+          <div class="field">
+            <label for="filterArea">المدينة / الناحية / البلدة</label>
+            <select id="filterArea" onchange="renderListings()"></select>
+          </div>
+
+          <div class="field">
+            <label for="filterQuery">بحث بالكلمات</label>
+            <input type="text" id="filterQuery" placeholder="ابحث بالعنوان أو المواصفات..." oninput="renderListings()" />
+          </div>
+
+          <div id="dynamicSectionFilters"></div>
+
+          <button class="btn-secondary" style="width:100%;margin-top:8px;" onclick="resetFilters()">إعادة ضبط الفلاتر</button>
+        </aside>
+
+        <div>
+          <div class="listings-grid" id="listingsGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>التسجيل وتأكيد الشروط (+18)</h2>
+        <button class="close-btn" onclick="closeModal('authModal')">✕</button>
+      </div>
+      <div class="field">
+        <label>طريقة التسجيل السريع</label>
+        <div class="row-2">
+          <button type="button" class="btn-secondary" onclick="quickMethod('Google')">متابعة عبر Google</button>
+          <button type="button" class="btn-secondary" onclick="quickMethod('WhatsApp')">متابعة عبر WhatsApp</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="userNameInput">الاسم الكامل (أو التسجيل اليدوي)</label>
+        <input type="text" id="userNameInput" placeholder="أدخل اسمك" />
+      </div>
+      <div class="field">
+        <label for="userContactInput">رقم الهاتف أو البريد</label>
+        <input type="text" id="userContactInput" placeholder="مثال: 09xxxxxxxx أو email@example.com" />
+      </div>
+      <div class="field">
+        <label style="display:flex;gap:8px;align-items:flex-start;font-weight:600;">
+          <input type="checkbox" id="ageConfirm" style="width:auto;margin-top:4px;" />
+          <span>أقر بأن عمري 18 عاماً أو أكثر وأوافق على شروط الاستخدام.</span>
+        </label>
+      </div>
+      <div class="field">
+        <label style="display:flex;gap:8px;align-items:flex-start;font-weight:600;">
+          <input type="checkbox" id="brokerConfirm" style="width:auto;margin-top:4px;" />
+          <span>أقر بأن المنصة وسيط تقني فقط ولا تفحص أو تضمن المنتجات أو المعاملات.</span>
+        </label>
+      </div>
+      <button class="btn-primary" style="width:100%;" onclick="saveRegistration()">حفظ التسجيل والمتابعة</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="publishModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>نشر إعلان جديد</h2>
+        <button class="close-btn" onclick="closeModal('publishModal')">✕</button>
+      </div>
+      <form onsubmit="submitNewListing(event)">
+        <div class="field">
+          <label for="pubSection">القسم</label>
+          <select id="pubSection" onchange="renderPublishCarFields()"></select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="pubGov">المحافظة</label>
+            <select id="pubGov" onchange="populateAreaSelect('pubGov', 'pubArea', false)"></select>
+          </div>
+          <div class="field">
+            <label for="pubArea">المدينة / الناحية / البلدة</label>
+            <select id="pubArea"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="pubTitle">عنوان الإعلان</label>
+          <input type="text" id="pubTitle" required placeholder="مثال: كيا سيراتو 2019 بحالة ممتازة" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="pubPrice">السعر (USD)</label>
+            <input type="number" id="pubPrice" required min="0" placeholder="مثال: 9500" />
+          </div>
+          <div class="field">
+            <label for="pubCondition">الحالة والضمان</label>
+            <select id="pubCondition">
+              <option value="بيع خاص • لا ضمان">بيع خاص • لا ضمان</option>
+              <option value="جديد">جديد</option>
+              <option value="مستعمل">مستعمل</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="publishCarFields" class="hidden">
+          <div class="row-2">
+            <div class="field">
+              <label for="carMake">الماركة</label>
+              <select id="carMake" onchange="populateCarModels()"></select>
+            </div>
+            <div class="field">
+              <label for="carModel">الموديل</label>
+              <select id="carModel"></select>
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="carYear">سنة الصنع</label>
+              <input type="number" id="carYear" min="1970" max="2027" placeholder="2019" />
+            </div>
+            <div class="field">
+              <label for="carMileage">كم ماشية (المسافة المقطوعة)</label>
+              <input type="number" id="carMileage" min="0" placeholder="85000" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="carGear">القير (ناقل الحركة)</label>
+              <select id="carGear">
+                <option value="أوتوماتيك">أوتوماتيك</option>
+                <option value="عادي">عادي</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="carFuel">الوقود</label>
+              <select id="carFuel">
+                <option value="بنزين">بنزين</option>
+                <option value="ديزل / مازوت">ديزل / مازوت</option>
+                <option value="هايبرد">هايبرد</option>
+                <option value="كهرباء">كهرباء</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="carBody">هيكل السيارة</label>
+            <select id="carBody">
+              <option value="سيدان">سيدان</option>
+              <option value="SUV / دفع رباعي">SUV / دفع رباعي</option>
+              <option value="هاتشباك">هاتشباك</option>
+              <option value="بيك آب / تجاري">بيك آب / تجاري</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pubDesc">تفاصيل إضافية</label>
+          <textarea id="pubDesc" rows="3" placeholder="اذكر الحالة والمواصفات بوضوح..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%;">نشر الإعلان</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="chatModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="chatTitle">محادثة البائع</h2>
+        <button class="close-btn" onclick="closeModal('chatModal')">✕</button>
+      </div>
+      <div class="meta" style="margin-bottom:8px;">
+        يتم إخفاء بيانات التواصل المباشرة حتى يوافق البائع على مشاركة واتساب أو تيليجرام.
+      </div>
+      <div class="chat-box" id="chatMessages"></div>
+      <div id="externalContactBox" class="hidden" style="margin-bottom:10px;padding:10px;border-radius:10px;background:var(--ok-bg);color:var(--ok-ink);">
+        <strong>تمت موافقة البائع:</strong> يمكنك الآن المتابعة عبر <span id="extLinks"></span>.
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;">
+        <input type="text" id="chatInput" placeholder="اكتب رسالتك للبائع..." style="flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:9px;" />
+        <button class="btn-primary" onclick="sendChatMessage()">إرسال</button>
+      </div>
+      <button class="btn-secondary" style="width:100%;" onclick="approveExternalShare()">
+        محاكاة موافقة البائع لفتح واتساب / تيليجرام
+      </button>
+    </div>
+  </div>
+  <script>
+    const SYRIA_ADMIN = {
+      "دمشق": ["مركز دمشق", "المزة", "كفرسوسة", "الميدان", "القدم", "الشاغور", "القنوات", "برزة", "جوبر", "ركن الدين"],
+      "ريف دمشق": ["دوما", "حرستا", "داريا", "معضمية الشام", "قطنا", "جديدة عرطوز", "التل", "الزبداني", "يبرود", "النبك", "جرمانا", "قدسيا", "القطيفة", "عربين", "زملكا"],
+      "حلب": ["حلب", "الباب", "إعزاز", "عفرين", "منبج", "عين العرب", "السفيرة", "جرابلس", "مارع", "الأتارب", "دارة عزة", "أخترين"],
+      "حمص": ["حمص", "الرستن", "تلبيسة", "القصير", "تدمر", "القريتين", "المخرم", "شين", "الحولة"],
+      "حماة": ["حماة", "سلمية", "مصياف", "محردة", "السقيلبية", "الغاب", "كفر زيتا", "مورك"],
+      "اللاذقية": ["اللاذقية", "جبلة", "الحفة", "القرداحة", "كسب", "صلنفة", "رأس البسيط"],
+      "طرطوس": ["طرطوس", "بانياس", "الشيخ بدر", "دريكيش", "صافيتا", "القدموس", "أرواد"],
+      "إدلب": ["إدلب", "جسر الشغور", "أريحا", "معرة النعمان", "سراقب", "حارم", "سلقين", "الدانا", "بنش"],
+      "درعا": ["درعا", "الصنمين", "إزرع", "نوى", "جاسم", "طفس", "بصرى الشام", "الحراك"],
+      "السويداء": ["السويداء", "شهبا", "صلخد", "القريا", "الكفر", "المزرعة"],
+      "القنيطرة": ["القنيطرة", "خان أرنبة", "البعث", "جبا", "حضر", "مسعدة"],
+      "دير الزور": ["دير الزور", "الميادين", "البوكمال", "العشارة", "موحسن", "صور"],
+      "الرقة": ["الرقة", "الثورة (الطبقة)", "تل أبيض", "الكرامة", "سبخة"],
+      "الحسكة": ["الحسكة", "القامشلي", "رأس العين", "المالكية", "عامودا", "الدرباسية", "الشدادي"]
+    };
+
+    const SECTIONS = [
+      { id: "cars", title: "متجر سيارات", sub: "سيارات مستعملة وجديدة مع فلاتر دقيقة للماركة والموديل والممشى", icon: "🚗", cls: "pv-cars" },
+      { id: "real_estate", title: "عقارات", sub: "شقق ومنازل وأراضٍ ومحال للبيع والإيجار", icon: "🏢", cls: "pv-real" },
+      { id: "services", title: "خدمات", sub: "صيانة ونقل وتقنية وحرف ومهن متنوعة", icon: "🛠️", cls: "pv-serv" },
+      { id: "shops", title: "دليل للمحلات", sub: "متاجر ومعارض وأسواق محلية موثقة", icon: "🏪", cls: "pv-shop" },
+      { id: "store", title: "متجر", sub: "أجهزة وإلكترونيات وأثاث ومستلزمات يومية", icon: "📦", cls: "pv-store" }
+    ];
+
+    const CAR_MODELS = {
+      "تويوتا": ["كورولا", "كامري", "يارس", "راف 4", "هايلكس"],
+      "هيونداي": ["إلنترا", "أكسنت", "توسان", "سانتافي", "أفانتي"],
+      "كيا": ["سيراتو", "ريو", "سبورتاج", "سورينتو", "أوبتيما"],
+      "مرسيدس": ["C-Class", "E-Class", "S-Class", "GLA"],
+      "بي إم دبليو": ["الفئة الثالثة", "الفئة الخامسة", "X5"],
+      "نيسان": ["صني", "قاشقاي", "إكس تريل"]
+    };
+
+    let listings = [
+      {
+        id: 1, section: "cars", title: "كيا سيراتو 2018 بحالة ممتازة", price: 8900,
+        gov: "دمشق", area: "المزة", condition: "بيع خاص • لا ضمان",
+        make: "كيا", model: "سيراتو", year: 2018, mileage: 92000, gear: "أوتوماتيك", fuel: "بنزين", body: "سيدان",
+        desc: "مكيف شغال، صيانة دورية منتظمة، جاهزة للفحص.", phone: "963944111222", tg: "seller_sy1"
+      },
+      {
+        id: 2, section: "cars", title: "تويوتا كورولا 2015 اقتصادية", price: 7600,
+        gov: "حلب", area: "حلب", condition: "بيع خاص • لا ضمان",
+        make: "تويوتا", model: "كورولا", year: 2015, mileage: 145000, gear: "عادي", fuel: "بنزين", body: "سيدان",
+        desc: "محرك هادئ واقتصادي جداً في استهلاك الوقود.", phone: "963933222333", tg: "seller_sy2"
+      },
+      {
+        id: 3, section: "cars", title: "هيونداي توسان 2020 دفع رباعي", price: 15200,
+        gov: "اللاذقية", area: "اللاذقية", condition: "مستعمل",
+        make: "هيونداي", model: "توسان", year: 2020, mileage: 58000, gear: "أوتوماتيك", fuel: "بنزين", body: "SUV / دفع رباعي",
+        desc: "مواصفات كاملة، إطارات جديدة، لا تحتاج مصاريف.", phone: "963988333444", tg: "seller_sy3"
+      },
+      {
+        id: 4, section: "real_estate", title: "شقة 130 م² طابق ثالث مشمسة", price: 42000,
+        gov: "ريف دمشق", area: "جرمانا", condition: "بيع خاص • لا ضمان",
+        propType: "شقة", offerType: "بيع",
+        desc: "ثلاث غرف وصالة، إطلالة مفتوحة، قريبة من الخدمات.", phone: "963955444555", tg: "seller_sy4"
+      },
+      {
+        id: 5, section: "services", title: "صيانة وتركيب منظومات طاقة شمسية", price: 50,
+        gov: "حمص", area: "حمص", condition: "جديد",
+        serviceCat: "طاقة وكهرباء",
+        desc: "فحص البطاريات والإنفرتر وتمديد الكابلات بدقة.", phone: "963966555666", tg: "seller_sy5"
+      },
+      {
+        id: 6, section: "shops", title: "معرض النور للأدوات المنزلية", price: 0,
+        gov: "حماة", area: "حماة", condition: "جديد",
+        shopCat: "منزليات وأدوات",
+        desc: "تشكيلة واسعة من الأواني والأدوات المنزلية بأسعار الجملة والمفرق.", phone: "963977666777", tg: "seller_sy6"
+      },
+      {
+        id: 7, section: "store", title: "لابتوب 16GB RAM / 512GB SSD بحالة نظيفة", price: 410,
+        gov: "طرطوس", area: "طرطوس", condition: "بيع خاص • لا ضمان",
+        storeCat: "إلكترونيات",
+        desc: "مناسب للدراسة والعمل المكتبي والبرمجة، بطارية جيدة.", phone: "963999888999", tg: "seller_sy7"
+      }
+    ];
+
+    let state = {
+      currentSection: null,
+      user: JSON.parse(localStorage.getItem("shamel_user") || "null"),
+      maxMileageChip: null,
+      activeChatListing: null,
+      chats: JSON.parse(localStorage.getItem("shamel_chats") || "{}"),
+      approvedChats: JSON.parse(localStorage.getItem("shamel_approved") || "{}")
+    };
+    function init() {
+      renderTopNav();
+      renderPortals();
+      populateGovernorates();
+      updateAuthUI();
+    }
+
+    function renderTopNav() {
+      const nav = document.getElementById("topNav");
+      nav.innerHTML = SECTIONS.map(s =>
+        `<button class="nav-btn ${state.currentSection === s.id ? "active" : ""}" onclick="openSection('${s.id}')">${s.icon} ${s.title}</button>`
+      ).join("");
+    }
+
+    function renderPortals() {
+      const grid = document.getElementById("portalsGrid");
+      grid.innerHTML = SECTIONS.map(s => `
+        <button class="portal-card" onclick="openSection('${s.id}')">
+          <div class="portal-visual ${s.cls}">${s.icon}</div>
+          <div class="portal-body">
+            <div class="portal-title">${s.title}</div>
+            <div class="portal-sub">${s.sub}</div>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    function goHome() {
+      state.currentSection = null;
+      document.getElementById("sectionView").classList.add("hidden");
+      document.getElementById("homeView").classList.remove("hidden");
+      renderTopNav();
+    }
+
+    function openSection(sectionId) {
+      state.currentSection = sectionId;
+      state.maxMileageChip = null;
+      document.getElementById("homeView").classList.add("hidden");
+      document.getElementById("sectionView").classList.remove("hidden");
+      const sec = SECTIONS.find(s => s.id === sectionId);
+      document.getElementById("sectionHeading").textContent = `${sec.icon} ${sec.title}`;
+      renderTopNav();
+      renderDynamicFilters(sectionId);
+      renderListings();
+    }
+
+    function populateGovernorates() {
+      const govs = Object.keys(SYRIA_ADMIN);
+      const filterGov = document.getElementById("filterGov");
+      filterGov.innerHTML = `<option value="">كل المحافظات (14)</option>` + govs.map(g => `<option value="${g}">${g}</option>`).join("");
+      populateAreaSelect("filterGov", "filterArea", true);
+
+      const pubGov = document.getElementById("pubGov");
+      pubGov.innerHTML = govs.map(g => `<option value="${g}">${g}</option>`).join("");
+      populateAreaSelect("pubGov", "pubArea", false);
+
+      const pubSec = document.getElementById("pubSection");
+      pubSec.innerHTML = SECTIONS.map(s => `<option value="${s.id}">${s.title}</option>`).join("");
+    }
+
+    function populateAreaSelect(govSelectId, areaSelectId, includeAll) {
+      const gov = document.getElementById(govSelectId).value;
+      const areaSel = document.getElementById(areaSelectId);
+      if (!gov || !SYRIA_ADMIN[gov]) {
+        areaSel.innerHTML = `<option value="">${includeAll ? "كل المدن والنواحي والبلدات" : "اختر المحافظة أولاً"}</option>`;
+        return;
+      }
+      const areas = SYRIA_ADMIN[gov];
+      areaSel.innerHTML = (includeAll ? `<option value="">كل مناطق ${gov} (${areas.length})</option>` : "") +
+        areas.map(a => `<option value="${a}">${a}</option>`).join("");
+    }
+
+    function onFilterGovChange() {
+      populateAreaSelect("filterGov", "filterArea", true);
+      renderListings();
+    }
+
+    function renderDynamicFilters(sectionId) {
+      const box = document.getElementById("dynamicSectionFilters");
+      if (sectionId === "cars") {
+        const makes = Object.keys(CAR_MODELS);
+        box.innerHTML = `
+          <div class="field">
+            <label for="fCarMake">الماركة</label>
+            <select id="fCarMake" onchange="onFilterCarMakeChange()">
+              <option value="">كل الماركات</option>
+              ${makes.map(m => `<option value="${m}">${m}</option>`).join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label for="fCarModel">الموديل</label>
+            <select id="fCarModel" onchange="renderListings()">
+              <option value="">كل الموديلات</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>سنة الصنع (من - إلى)</label>
+            <div class="row-2">
+              <input type="number" id="fYearMin" placeholder="من سنة" oninput="renderListings()" />
+              <input type="number" id="fYearMax" placeholder="إلى سنة" oninput="renderListings()" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fMileageMax">كم ماشية (حد أقصى كم)</label>
+            <input type="number" id="fMileageMax" placeholder="مثال: 100000" oninput="clearMileageChip();renderListings()" />
+            <div class="quick-chips">
+              ${[50000, 100000, 150000, 200000].map(v =>
+                `<button type="button" class="chip" data-km="${v}" onclick="setMileageChip(${v})">حتى ${v.toLocaleString("en-US")} كم</button>`
+              ).join("")}
+            </div>
+          </div>
+          <div class="field">
+            <label for="fCarGear">القير</label>
+            <select id="fCarGear" onchange="renderListings()">
+              <option value="">الكل</option>
+              <option value="أوتوماتيك">أوتوماتيك</option>
+              <option value="عادي">عادي</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fCarFuel">الوقود</label>
+            <select id="fCarFuel" onchange="renderListings()">
+              <option value="">الكل</option>
+              <option value="بنزين">بنزين</option>
+              <option value="ديزل / مازوت">ديزل / مازوت</option>
+              <option value="هايبرد">هايبرد</option>
+              <option value="كهرباء">كهرباء</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fCarBody">هيكل السيارة</label>
+            <select id="fCarBody" onchange="renderListings()">
+              <option value="">الكل</option>
+              <option value="سيدان">سيدان</option>
+              <option value="SUV / دفع رباعي">SUV / دفع رباعي</option>
+              <option value="هاتشباك">هاتشباك</option>
+              <option value="بيك آب / تجاري">بيك آب / تجاري</option>
+            </select>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="field">
+            <label for="fCondition">الحالة / الضمان</label>
+            <select id="fCondition" onchange="renderListings()">
+              <option value="">الكل</option>
+              <option value="بيع خاص • لا ضمان">بيع خاص • لا ضمان</option>
+              <option value="مستعمل">مستعمل</option>
+              <option value="جديد">جديد</option>
+            </select>
+          </div>
+        `;
+      }
+    }
+
+    function onFilterCarMakeChange() {
+      const make = document.getElementById("fCarMake").value;
+      const modelSel = document.getElementById("fCarModel");
+      const models = make && CAR_MODELS[make] ? CAR_MODELS[make] : [];
+      modelSel.innerHTML = `<option value="">كل الموديلات</option>` + models.map(m => `<option value="${m}">${m}</option>`).join("");
+      renderListings();
+    }
+
+    function setMileageChip(km) {
+      state.maxMileageChip = state.maxMileageChip === km ? null : km;
+      document.getElementById("fMileageMax").value = state.maxMileageChip || "";
+      document.querySelectorAll(".chip[data-km]").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.km) === state.maxMileageChip);
+      });
+      renderListings();
+    }
+
+    function clearMileageChip() {
+      state.maxMileageChip = null;
+      document.querySelectorAll(".chip[data-km]").forEach(btn => btn.classList.remove("active"));
+    }
+
+    function resetFilters() {
+      document.getElementById("filterGov").value = "";
+      populateAreaSelect("filterGov", "filterArea", true);
+      document.getElementById("filterQuery").value = "";
+      renderDynamicFilters(state.currentSection);
+      renderListings();
+    }
+
+    function renderListings() {
+      const secId = state.currentSection;
+      const gov = document.getElementById("filterGov").value;
+      const area = document.getElementById("filterArea").value;
+      const q = document.getElementById("filterQuery").value.trim().toLowerCase();
+
+      const filtered = listings.filter(item => {
+        if (item.section !== secId) return false;
+        if (gov && item.gov !== gov) return false;
+        if (area && item.area !== area) return false;
+        if (q && !(`${item.title} ${item.desc} ${item.make || ""} ${item.model || ""}`.toLowerCase().includes(q))) return false;
+
+        if (secId === "cars") {
+          const make = document.getElementById("fCarMake")?.value;
+          const model = document.getElementById("fCarModel")?.value;
+          const yMin = Number(document.getElementById("fYearMin")?.value || 0);
+          const yMax = Number(document.getElementById("fYearMax")?.value || 9999);
+          const kmMax = Number(document.getElementById("fMileageMax")?.value || 0);
+          const gear = document.getElementById("fCarGear")?.value;
+          const fuel = document.getElementById("fCarFuel")?.value;
+          const body = document.getElementById("fCarBody")?.value;
+
+          if (make && item.make !== make) return false;
+          if (model && item.model !== model) return false;
+          if (item.year && (item.year < yMin || item.year > yMax)) return false;
+          if (kmMax > 0 && item.mileage && item.mileage > kmMax) return false;
+          if (gear && item.gear !== gear) return false;
+          if (fuel && item.fuel !== fuel) return false;
+          if (body && item.body !== body) return false;
+        } else {
+          const cond = document.getElementById("fCondition")?.value;
+          if (cond && item.condition !== cond) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("resultsCount").textContent = `عدد النتائج: ${filtered.length}`;
+      const grid = document.getElementById("listingsGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="card"><div class="meta">لا توجد نتائج مطابقة للفلاتر المحددة حالياً.</div></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const carSpecs = item.section === "cars"
+          ? `<div class="badges">
+               <span class="badge badge-neutral">${item.make || ""} ${item.model || ""}</span>
+               <span class="badge badge-neutral">${item.year || ""}</span>
+               <span class="badge badge-neutral">${item.mileage ? item.mileage.toLocaleString("en-US") + " كم" : ""}</span>
+               <span class="badge badge-neutral">${item.gear || ""}</span>
+               <span class="badge badge-neutral">${item.fuel || ""}</span>
+               <span class="badge badge-neutral">${item.body || ""}</span>
+             </div>`
+          : "";
+
+        const condClass = item.condition.includes("لا ضمان") ? "badge-warn" : "badge-ok";
+
+        return `
+          <article class="card">
+            <div>
+              <div class="badges" style="margin-bottom:8px;">
+                <span class="badge ${condClass}">${item.condition}</span>
+              </div>
+              <h3 style="margin:0 0 6px;font-size:1.05rem;">${item.title}</h3>
+              <div class="price">${item.price > 0 ? "$" + item.price.toLocaleString("en-US") : "مراجعة / دليل"}</div>
+              <div class="meta" style="margin:6px 0;">${item.gov} — ${item.area}</div>
+              ${carSpecs}
+              <p class="meta" style="margin:8px 0 0;">${item.desc || ""}</p>
+            </div>
+            <button class="btn-primary" onclick="openChat(${item.id})">محادثة البائع</button>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openAuthModal() {
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function quickMethod(provider) {
+      document.getElementById("userNameInput").value = `مستخدم (${provider})`;
+      document.getElementById("userContactInput").value = provider === "Google" ? "user@gmail.com" : "09xxxxxxxx";
+    }
+
+    function saveRegistration() {
+      const name = document.getElementById("userNameInput").value.trim() || "مستخدم شامل";
+      const contact = document.getElementById("userContactInput").value.trim();
+      const ageOk = document.getElementById("ageConfirm").checked;
+      const brokerOk = document.getElementById("brokerConfirm").checked;
+
+      if (!ageOk || !brokerOk) {
+        alert("يرجى تأكيد العمر (+18) والموافقة على إقرار الوساطة أولاً.");
+        return;
+      }
+
+      state.user = { name, contact, verifiedAt: Date.now() };
+      localStorage.setItem("shamel_user", JSON.stringify(state.user));
+      updateAuthUI();
+      closeModal("authModal");
+    }
+
+    function updateAuthUI() {
+      const lbl = document.getElementById("authStatusLabel");
+      lbl.textContent = state.user ? `${state.user.name} (+18)` : "تسجيل الدخول (+18)";
+    }
+
+    function ensureRegistered(onSuccess) {
+      if (state.user) {
+        onSuccess();
+      } else {
+        openAuthModal();
+      }
+    }
+
+    function handlePublishClick() {
+      ensureRegistered(() => {
+        if (state.currentSection) {
+          document.getElementById("pubSection").value = state.currentSection;
+        }
+        renderPublishCarFields();
+        document.getElementById("publishModal").classList.add("open");
+      });
+    }
+
+    function renderPublishCarFields() {
+      const sec = document.getElementById("pubSection").value;
+      const carBox = document.getElementById("publishCarFields");
+      if (sec === "cars") {
+        carBox.classList.remove("hidden");
+        const makeSel = document.getElementById("carMake");
+        if (!makeSel.options.length) {
+          makeSel.innerHTML = Object.keys(CAR_MODELS).map(m => `<option value="${m}">${m}</option>`).join("");
+          populateCarModels();
+        }
+      } else {
+        carBox.classList.add("hidden");
+      }
+    }
+
+    function populateCarModels() {
+      const make = document.getElementById("carMake").value;
+      const modelSel = document.getElementById("carModel");
+      const models = CAR_MODELS[make] || [];
+      modelSel.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join("");
+    }
+
+    function submitNewListing(e) {
+      e.preventDefault();
+      const sec = document.getElementById("pubSection").value;
+      const item = {
+        id: Date.now(),
+        section: sec,
+        gov: document.getElementById("pubGov").value,
+        area: document.getElementById("pubArea").value,
+        title: document.getElementById("pubTitle").value.trim(),
+        price: Number(document.getElementById("pubPrice").value || 0),
+        condition: document.getElementById("pubCondition").value,
+        desc: document.getElementById("pubDesc").value.trim(),
+        phone: "963944000000",
+        tg: "shamel_seller"
+      };
+
+      if (sec === "cars") {
+        item.make = document.getElementById("carMake").value;
+        item.model = document.getElementById("carModel").value;
+        item.year = Number(document.getElementById("carYear").value || 0);
+        item.mileage = Number(document.getElementById("carMileage").value || 0);
+        item.gear = document.getElementById("carGear").value;
+        item.fuel = document.getElementById("carFuel").value;
+        item.body = document.getElementById("carBody").value;
+      }
+
+      listings.unshift(item);
+      closeModal("publishModal");
+      openSection(sec);
+      e.target.reset();
+    }
+
+    function openChat(listingId) {
+      ensureRegistered(() => {
+        state.activeChatListing = listings.find(x => x.id === listingId);
+        document.getElementById("chatTitle").textContent = `محادثة: ${state.activeChatListing.title}`;
+        renderChatBox();
+        document.getElementById("chatModal").classList.add("open");
+      });
+    }
+
+    function renderChatBox() {
+      const item = state.activeChatListing;
+      if (!item) return;
+      const msgs = state.chats[item.id] || [
+        { sender: "them", text: "مرحباً بك، الإعلان متاح. تفضل بسؤالك داخل المحادثة." }
+      ];
+      const box = document.getElementById("chatMessages");
+      box.innerHTML = msgs.map(m => `<div class="msg ${m.sender}">${m.text}</div>`).join("");
+      box.scrollTop = box.scrollHeight;
+
+      const extBox = document.getElementById("externalContactBox");
+      if (state.approvedChats[item.id]) {
+        extBox.classList.remove("hidden");
+        document.getElementById("extLinks").innerHTML =
+          `<a href="https://wa.me/${item.phone}" target="_blank" rel="noopener">واتساب</a> أو <a href="https://t.me/${item.tg}" target="_blank" rel="noopener">تيليجرام</a>`;
+      } else {
+        extBox.classList.add("hidden");
+      }
+    }
+
+    function sendChatMessage() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      const item = state.activeChatListing;
+      if (!text || !item) return;
+      if (!state.chats[item.id]) {
+        state.chats[item.id] = [{ sender: "them", text: "مرحباً بك، الإعلان متاح. تفضل بسؤالك داخل المحادثة." }];
+      }
+      state.chats[item.id].push({ sender: "me", text });
+      localStorage.setItem("shamel_chats", JSON.stringify(state.chats));
+      input.value = "";
+      renderChatBox();
+    }
+
+    function approveExternalShare() {
+      const item = state.activeChatListing;
+      if (!item) return;
+      state.approvedChats[item.id] = true;
+      localStorage.setItem("shamel_approved", JSON.stringify(state.approvedChats));
+      renderChatBox();
+    }
+
+    init();
+  </script>
+</body>
+</html>
+
