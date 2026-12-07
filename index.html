@@ -21,14 +21,29 @@
         const response = await fetch(sourceUrl, { cache: "no-cache" });
         if (!response.ok) throw new Error("تعذّر تحميل صفحة الموقع.");
         let html = await response.text();
-        const brokenImagePath = "img/${s.id}.jpg";
-        if (!html.includes(brokenImagePath)) throw new Error("تعذّر العثور على مسار صور الأقسام لإصلاحه.");
-        html = html.split(brokenImagePath).join("${s.id}.jpg");
+
+        const replacements = [
+          ["img/${s.id}.jpg", "${s.id}.jpg"],
+          [
+            'placeholder="مثال: كيا سيراتو 2019 بحالة ممتازة"',
+            'placeholder="اكتب عنواناً مناسباً للقسم المختار"'
+          ],
+          [
+            'function renderPublishFields() {\n      const sec = $("pubSection").value;',
+            'function renderPublishFields() {\n      const sec = $("pubSection").value;\n      const titleExamples = {\n        cars: "مثال: كيا سيراتو 2019 بحالة ممتازة",\n        real_estate: "مثال: شقة 120 م² للبيع في دمشق",\n        services: "مثال: صيانة وتركيب منظومة طاقة شمسية",\n        shops: "مثال: متجر الأمل للأدوات المنزلية",\n        store: "مثال: هاتف سامسونج بحالة ممتازة"\n      };\n      $("pubTitle").placeholder = titleExamples[sec] || "اكتب عنواناً مناسباً للإعلان";'
+          ]
+        ];
+
+        for (const [before, after] of replacements) {
+          if (!html.includes(before)) throw new Error("تعذّر تطبيق إصلاح أحد المسارات أو حقول النشر.");
+          html = html.replace(before, after);
+        }
+
         document.open();
         document.write(html);
         document.close();
       } catch (error) {
-        status.textContent = "تعذّر تحميل الموقع. يرجى التحقق من الاتصال بالإنترنت والمحاولة مجدداً.";
+        status.textContent = "تعذّر تحميل الموقع أو تطبيق الإصلاح. يرجى التحقق من الاتصال بالإنترنت والمحاولة مجدداً.";
         console.error(error);
       }
     })();
